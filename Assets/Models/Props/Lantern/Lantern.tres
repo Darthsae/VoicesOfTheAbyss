@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c044xgt2tfl7v"]
+
+[ext_resource type="Texture2D" uid="uid://diqbxrvocaydd" path="res://Assets/Models/Props/Lantern/Lantern_Albedo.png" id="1_6na6c"]
+[ext_resource type="Texture2D" uid="uid://bxravq0dkoqeh" path="res://Assets/Models/Props/Lantern/Lantern_Emission.png" id="2_at8cc"]
+[ext_resource type="Texture2D" uid="uid://dmqm6vr5uw7ym" path="res://Assets/Models/Props/Lantern/Lantern_Metallic.png" id="3_xkmnt"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_6na6c")
+metallic = 1.0
+metallic_texture = ExtResource("3_xkmnt")
+emission_enabled = true
+emission_texture = ExtResource("2_at8cc")
+rim = 0.25
+rim_tint = 1.0
+texture_filter = 0
+texture_repeat = false

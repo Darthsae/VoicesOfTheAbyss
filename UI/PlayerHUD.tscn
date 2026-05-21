@@ -1,0 +1,252 @@
+[gd_scene format=3 uid="uid://cskf2yi1osgck"]
+
+[ext_resource type="Texture2D" uid="uid://b6334xbs1exct" path="res://Assets/Textures/UI/CircleBarBack.svg" id="1_s1qs8"]
+[ext_resource type="Texture2D" uid="uid://b34rfmqb1lnn2" path="res://Assets/Textures/UI/CircleBarFront.svg" id="2_ry604"]
+[ext_resource type="Texture2D" uid="uid://bdrb1em6x0ek" path="res://Assets/Textures/UI/CircleBarFill.svg" id="3_kkql4"]
+[ext_resource type="Shader" uid="uid://cs2taqodpkc5s" path="res://Shaders/ScreenShader.gdshader" id="4_ry604"]
+[ext_resource type="Script" uid="uid://bcdr3d0gdymc8" path="res://Scripts/Inventory/ItemSlot.gd" id="5_kkql4"]
+[ext_resource type="Script" uid="uid://bvjius7cmlqjs" path="res://Scripts/Inventory/Inventory.gd" id="5_lv36g"]
+[ext_resource type="Texture2D" uid="uid://b20b4iyrxdrkr" path="res://Assets/Textures/ItemSlot.png" id="6_6j8st"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kkql4"]
+shader = ExtResource("4_ry604")
+shader_parameter/lev = 16.0
+shader_parameter/life = 1.0
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ry604"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1qs8"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ry604"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+color = Color(0.5, 0.5, 0.5, 1)
+grow_begin = 3.0
+grow_end = 3.0
+thickness = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lv36g"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[node name="PlayerHUD" type="Control" unique_id=826007615]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=768904530]
+material = SubResource("ShaderMaterial_kkql4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_ry604")
+
+[node name="ThrowBar" type="TextureProgressBar" parent="." unique_id=922911189]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 0.999999999999968
+step = 0.0999999999999968
+value = 0.2999999999999904
+fill_mode = 4
+radial_initial_angle = 360.0
+nine_patch_stretch = true
+texture_under = ExtResource("1_s1qs8")
+texture_over = ExtResource("2_ry604")
+texture_progress = ExtResource("3_kkql4")
+tint_progress = Color(0.88235295, 0.88235295, 0, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=379517843]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s1qs8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=648280992]
+layout_mode = 2
+
+[node name="Name" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=343303063]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Nameaefeafwafeawfwaef"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=738807914]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_ry604")
+
+[node name="Description" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=1152430110]
+layout_mode = 2
+text = "Foobar aeraer apijoerpawjiefowae iafnebiaesf a"
+fit_content = true
+
+[node name="Speed" type="PanelContainer" parent="." unique_id=1603247615]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -58.0
+offset_bottom = 36.0
+grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_s1qs8")
+
+[node name="Name" type="RichTextLabel" parent="Speed" unique_id=566872767]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Stee"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2018977902 node_paths=PackedStringArray("items")]
+layout_mode = 0
+offset_right = 296.0
+offset_bottom = 56.0
+script = ExtResource("5_lv36g")
+items = [NodePath("ItemSlot1"), NodePath("ItemSlot2"), NodePath("ItemSlot3"), NodePath("ItemSlot4"), NodePath("ItemSlot5")]
+metadata/_custom_type_script = "uid://bvjius7cmlqjs"
+
+[node name="ItemSlot1" type="PanelContainer" parent="HBoxContainer" unique_id=1995417370 node_paths=PackedStringArray("texture", "label")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lv36g")
+script = ExtResource("5_kkql4")
+texture = NodePath("TextureRect")
+label = NodePath("Label")
+metadata/_custom_type_script = "uid://bcdr3d0gdymc8"
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/ItemSlot1" unique_id=29977484]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("6_6j8st")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/ItemSlot1" unique_id=1942604996]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "12"
+vertical_alignment = 2
+
+[node name="ItemSlot2" type="PanelContainer" parent="HBoxContainer" unique_id=1432323299 node_paths=PackedStringArray("texture", "label")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lv36g")
+script = ExtResource("5_kkql4")
+texture = NodePath("TextureRect")
+label = NodePath("Label")
+metadata/_custom_type_script = "uid://bcdr3d0gdymc8"
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/ItemSlot2" unique_id=947889494]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("6_6j8st")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/ItemSlot2" unique_id=293869667]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "12"
+vertical_alignment = 2
+
+[node name="ItemSlot3" type="PanelContainer" parent="HBoxContainer" unique_id=1110064127 node_paths=PackedStringArray("texture", "label")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lv36g")
+script = ExtResource("5_kkql4")
+texture = NodePath("TextureRect")
+label = NodePath("Label")
+metadata/_custom_type_script = "uid://bcdr3d0gdymc8"
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/ItemSlot3" unique_id=765555921]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("6_6j8st")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/ItemSlot3" unique_id=1846474716]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "12"
+vertical_alignment = 2
+
+[node name="ItemSlot4" type="PanelContainer" parent="HBoxContainer" unique_id=275331476 node_paths=PackedStringArray("texture", "label")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lv36g")
+script = ExtResource("5_kkql4")
+texture = NodePath("TextureRect")
+label = NodePath("Label")
+metadata/_custom_type_script = "uid://bcdr3d0gdymc8"
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/ItemSlot4" unique_id=1094433582]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("6_6j8st")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/ItemSlot4" unique_id=587892870]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "12"
+vertical_alignment = 2
+
+[node name="ItemSlot5" type="PanelContainer" parent="HBoxContainer" unique_id=1480245735 node_paths=PackedStringArray("texture", "label")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lv36g")
+script = ExtResource("5_kkql4")
+texture = NodePath("TextureRect")
+label = NodePath("Label")
+metadata/_custom_type_script = "uid://bcdr3d0gdymc8"
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/ItemSlot5" unique_id=1691351804]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("6_6j8st")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/ItemSlot5" unique_id=1342931802]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "12"
+vertical_alignment = 2

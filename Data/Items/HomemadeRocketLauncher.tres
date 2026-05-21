@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://pnub1nahbcnk"]
+
+[ext_resource type="PackedScene" uid="uid://b4gm3c4eux4p4" path="res://Prefabs/Items/HomemadeRocketLauncher.tscn" id="1_04swc"]
+[ext_resource type="Texture2D" uid="uid://hsg5uwqny71s" path="res://Assets/Models/HomemadeRocketLauncher.png" id="1_urqrv"]
+[ext_resource type="Script" uid="uid://blnc1xw6tqdwv" path="res://Scripts/Inventory/Weapon.gd" id="1_ydih2"]
+[ext_resource type="PackedScene" uid="uid://g0rmibs58srv" path="res://Prefabs/Projectiles/Rocket.tscn" id="3_bo6yb"]
+
+[resource]
+script = ExtResource("1_ydih2")
+spawn = ExtResource("3_bo6yb")
+velocity = Vector3(0, 0, -60)
+icon = ExtResource("1_urqrv")
+description = "A rocket launcher."
+maxStack = 1
+handModel = ExtResource("1_04swc")
+metadata/_custom_type_script = "uid://blnc1xw6tqdwv"

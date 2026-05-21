@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cd1uowcxp6als"]
+
+[ext_resource type="Script" uid="uid://0n1w1yy8mqi2" path="res://Scripts/Explosion.gd" id="1_kxg0n"]
+[ext_resource type="AudioStream" uid="uid://dh74rg22aupn7" path="res://Assets/Audio/MineExplode.ogg" id="2_ps13k"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5bo2s"]
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(0, 0, 0)
+initial_velocity_max = 10.42
+scale_min = 2.0
+scale_max = 5.0
+color = Color(0.94, 0.2663333, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kxg0n"]
+
+[sub_resource type="PointMesh" id="PointMesh_ps13k"]
+material = SubResource("StandardMaterial3D_kxg0n")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5bo2s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ps13k"]
+transparency = 1
+blend_mode = 4
+shading_mode = 2
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(1, 0.33333337, 0, 0.7411765)
+
+[node name="Explosion" type="Area3D" unique_id=488126962 node_paths=PackedStringArray("collider")]
+script = ExtResource("1_kxg0n")
+collider = NodePath("CollisionShape3D")
+growth = Vector3(15, 15, 15)
+damage = 6
+force = 119.99999999999616
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=349465800]
+amount = 64
+process_material = SubResource("ParticleProcessMaterial_5bo2s")
+draw_pass_1 = SubResource("PointMesh_ps13k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=853218004]
+shape = SubResource("SphereShape3D_5bo2s")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CollisionShape3D" unique_id=1928118813]
+material = SubResource("StandardMaterial3D_ps13k")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CollisionShape3D" unique_id=1928386049]
+light_color = Color(1.353256, 0.46336287, 0, 0.7411765)
+light_energy = 5.0
+shadow_enabled = true
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1249927795]
+stream = ExtResource("2_ps13k")
+autoplay = true
+
+[node name="Timer" type="Timer" parent="." unique_id=1345109515]
+wait_time = 1.5
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="m_OnBodyEntered"]
+[connection signal="timeout" from="Timer" to="." method="m_OnTimerTimeout"]

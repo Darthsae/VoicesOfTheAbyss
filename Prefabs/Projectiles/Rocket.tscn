@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://g0rmibs58srv"]
+
+[ext_resource type="Script" uid="uid://dv2e57qjcjnb2" path="res://Scripts/Projectiles/Rocket.gd" id="1_y6ddy"]
+[ext_resource type="PackedScene" uid="uid://cd1uowcxp6als" path="res://Prefabs/Explosion.tscn" id="2_wc5l5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4wgwk"]
+size = Vector3(0.15, 0.15, 0.3)
+
+[node name="Rocket" type="RigidBody3D" unique_id=61283755]
+contact_monitor = true
+max_contacts_reported = 3
+constant_force = Vector3(0, 4, 0)
+script = ExtResource("1_y6ddy")
+explosion = ExtResource("2_wc5l5")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=511338591]
+size = Vector3(0.15, 0.15, 0.3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1077883266]
+shape = SubResource("BoxShape3D_4wgwk")
+
+[connection signal="body_entered" from="." to="." method="m_OnBodyEntered"]

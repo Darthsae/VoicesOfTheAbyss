@@ -1,0 +1,32 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://drjjaqb01n31p"]
+
+[ext_resource type="Texture2D" uid="uid://b3hehha74bgb6" path="res://Assets/Models/NPCs/Test_1.png" id="1_io40d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f4ick"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.02
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[resource]
+resource_name = "material_0"
+next_pass = SubResource("StandardMaterial3D_f4ick")
+cull_mode = 2
+shading_mode = 2
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("1_io40d")
+texture_filter = 0
+billboard_keep_scale = true
+point_size = 128.0
+z_clip_scale = 0.01
+proximity_fade_distance = 14.45
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.02

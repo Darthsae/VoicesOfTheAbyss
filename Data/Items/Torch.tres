@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Igniter" format=3 uid="uid://m81hx7fckyug"]
+
+[ext_resource type="PackedScene" uid="uid://6fvmw4ab7bjy" path="res://Prefabs/Items/Torch.tscn" id="1_7biso"]
+[ext_resource type="Texture2D" uid="uid://dxavreb3122rk" path="res://Assets/Models/Torch.png" id="1_jkn4j"]
+[ext_resource type="Script" uid="uid://sxj6c01mcl47" path="res://Scripts/Inventory/Igniter.gd" id="1_t33kr"]
+
+[resource]
+script = ExtResource("1_t33kr")
+icon = ExtResource("1_jkn4j")
+maxStack = 1
+useTime = 0.1999999999999936
+handModel = ExtResource("1_7biso")
+metadata/_custom_type_script = "uid://sxj6c01mcl47"
